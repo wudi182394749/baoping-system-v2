@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全城霸屏·客流核爆</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft YaHei',Arial,sans-serif;background:#0a0f1a;overflow:hidden}
+.container{width:100vw;height:100vh;position:relative}
+.slide{width:100%;height:100%;position:absolute;top:0;left:0;display:none;background:linear-gradient(135deg,#0a0f1a 0%,#0d1520 50%,#0a0f1a 100%);padding:40px 60px}
+.slide.active{display:flex;flex-direction:column}
+.content{max-width:1200px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{color:#f0d060;font-size:42px;margin-bottom:20px;text-align:center}
+h2{color:#d4af37;font-size:28px;margin-bottom:15px}
+h3{color:#c9a227;font-size:22px;margin-bottom:10px}
+p{color:#e0e0e0;font-size:16px;line-height:1.8;margin-bottom:10px}
+.gold{color:#f0d060}
+.white{color:#ffffff}
+.subtitle{color:#8b6914;font-size:14px;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.card{background:linear-gradient(145deg,rgba(212,175,55,0.1),rgba(139,105,20,0.05));border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:25px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.flex{display:flex;gap:30px;align-items:center}
+.flex-col{flex-direction:column}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px}
+.stat{text-align:center;padding:20px}
+.stat-num{color:#f0d060;font-size:48px;font-weight:bold}
+.stat-label{color:#a0a0a0;font-size:14px;margin-top:5px}
+.table{width:100%;border-collapse:collapse;margin:20px 0}
+.table th,.table td{border:1px solid rgba(212,175,55,0.3);padding:12px;text-align:center;color:#e0e0e0}
+.table th{background:rgba(212,175,55,0.2);color:#f0d060}
+.table tr:nth-child(even){background:rgba(212,175,55,0.05)}
+.nav{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.nav-dot{width:12px;height:12px;border-radius:50%;background:rgba(212,175,55,0.3);cursor:pointer;transition:all 0.3s}
+.nav-dot.active{background:#f0d060}
+.arrow{position:fixed;top:50%;transform:translateY(-50%);font-size:40px;color:#d4af37;cursor:pointer;user-select:none;opacity:0.6;transition:opacity 0.3s;z-index:100}
+.arrow:hover{opacity:1}
+.arrow-left{left:20px}
+.arrow-right{right:20px}
+img{max-width:100%;max-height:400px;object-fit:contain;margin:10px auto;display:block}
+.footer{color:#8b6914;font-size:12px;text-align:center;margin-top:20px;position:absolute;bottom:20px;left:0;right:0}
+.highlight{color:#f0d060;font-weight:bold}
+.badge{display:inline-block;background:rgba(212,175,55,0.2);color:#f0d060;padding:5px 15px;border-radius:20px;font-size:14px;margin:5px}
+.qa-item{background:rgba(212,175,55,0.05);border-left:3px solid #d4af37;padding:15px;margin:10px 0}
+.qa-q{color:#f0d060;font-weight:bold;margin-bottom:8px}
+.qa-a{color:#e0e0e0;font-size:15px}
+.step{background:rgba(212,175,55,0.1);border-radius:10px;padding:20px;margin:10px;flex:1}
+.step-num{color:#f0d060;font-size:24px;font-weight:bold}
+.vs-table{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:start}
+.vs-col{padding:15px}
+.vs-old{background:rgba(192,57,43,0.1);border:1px solid rgba(192,57,43,0.3);border-radius:8px}
+.vs-new{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);border-radius:8px}
+.vs-vs{text-align:center;color:#f0d060;font-size:32px;font-weight:bold;padding-top:60px}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Slide 1: 封面 -->
+<div class="slide active" id="slide1">
+<div class="content" style="text-align:center">
+<p class="subtitle">ZHONGTIAN GROUP</p>
+<h1 style="font-size:56px;margin-bottom:10px">全城霸屏 · 客流核爆</h1>
+<p style="font-size:24px;color:#d4af37;margin-bottom:30px">全域 · 轰炸式推广 → 引流 · 拓客 → 留客 · 成交</p>
+<div class="card" style="max-width:600px;margin:20px auto">
+<p style="font-size:18px;text-align:center"><span class="gold">腾讯全生态广告</span> · <span class="gold">特聘执行教练</span> · <span class="gold">效果付费·零风险</span></p>
+</div>
+<p style="color:#8b6914;font-size:20px;margin-top:30px">流量在哪里 · 生意就在哪里</p>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 2: 痛点 -->
+<div class="slide" id="slide2">
+<div class="content">
+<p class="subtitle">PAIN POINTS</p>
+<h1>开门见山 致美容院老板</h1>
+<p style="color:#a0a0a0;font-size:18px;margin-bottom:25px">以下场景，您是否似曾相识？</p>
+<div class="grid">
+<div class="card"><p><span class="gold">01</span> 每天睁眼就是成本，新客却不知道在哪里？</p></div>
+<div class="card"><p><span class="gold">02</span> 老客沉睡不消耗，转介绍推不动，现金流越来越紧？</p></div>
+<div class="card"><p><span class="gold">03</span> 竞争对手天天低价抢客，您却束手无策？</p></div>
+</div>
+<div class="card" style="margin-top:30px;text-align:center;background:rgba(212,175,55,0.15)">
+<p style="font-size:18px">有一种方法，可以让全城客户认识您、找到您、主动为您付费</p>
+<p style="font-size:20px;color:#f0d060;margin-top:10px">而您，零成本、零风险。</p>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 3: 全域AI流量引擎 -->
+<div class="slide" id="slide3">
+<div class="content">
+<p class="subtitle">CORE ENGINE</p>
+<h1>全域AI流量引擎</h1>
+<p style="font-size:18px;margin-bottom:30px">让您的门店，在周边3-5公里所有潜在客户的手机上霸屏出现</p>
+<div class="grid" style="grid-template-columns:repeat(5,1fr)">
+<div class="card" style="text-align:center"><p class="gold">朋友圈</p><p style="font-size:12px;color:#a0a0a0">WeChat Moments</p></div>
+<div class="card" style="text-align:center"><p class="gold">视频号</p><p style="font-size:12px;color:#a0a0a0">Video Channel</p></div>
+<div class="card" style="text-align:center"><p class="gold">腾讯新闻</p><p style="font-size:12px;color:#a0a0a0">Tencent News</p></div>
+<div class="card" style="text-align:center"><p class="gold">QQ音乐</p><p style="font-size:12px;color:#a0a0a0">QQ Music</p></div>
+<div class="card" style="text-align:center"><p class="gold">QQ浏览器</p><p style="font-size:12px;color:#a0a0a0">QQ Browser</p></div>
+<div class="card" style="text-align:center"><p class="gold">公众号</p><p style="font-size:12px;color:#a0a0a0">Official Account</p></div>
+<div class="card" style="text-align:center"><p class="gold">小程序</p><p style="font-size:12px;color:#a0a0a0">Mini Program</p></div>
+<div class="card" style="text-align:center"><p class="gold">腾讯视频</p><p style="font-size:12px;color:#a0a0a0">Tencent Video</p></div>
+<div class="card" style="text-align:center"><p class="gold">腾讯文档</p><p style="font-size:12px;color:#a0a0a0">Tencent Docs</p></div>
+<div class="card" style="text-align:center"><p class="gold">游戏广告</p><p style="font-size:12px;color:#a0a0a0">Game Ads</p></div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 4: 三步拆解 -->
+<div class="slide" id="slide4">
+<div class="content">
+<p class="subtitle">HOW IT WORKS</p>
+<h1>三步拆解霸屏黑科技</h1>
+<div class="flex">
+<div class="step">
+<p class="step-num">01</p>
+<h3>精准锁定</h3>
+<p>系统智能识别谁搜过抗衰、祛斑，谁在您周边3公里高频出现。</p>
+<p class="gold">只投放给真正的潜在客户</p>
+</div>
+<div class="step">
+<p class="step-num">02</p>
+<h3>全城霸屏</h3>
+<p>3天内，让她在朋友圈、视频号、新闻、游戏等不同场景，反复看到您的门店。</p>
+<p class="gold">从你求她来变成她主动来</p>
+</div>
+<div class="step">
+<p class="step-num">03</p>
+<h3>主动上门</h3>
+<p>当她第5次、第8次看到19.9元抢价值3980元大礼包，必然点击报名。</p>
+<p class="gold">全城宣告您就是区域第一品牌</p>
+</div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 5: 真实数据 -->
+<div class="slide" id="slide5">
+<div class="content">
+<p class="subtitle">REAL DATA</p>
+<h1>让数据说话</h1>
+<p style="text-align:center;margin-bottom:30px">一次活动效果 · 真实数据</p>
+<div class="stats">
+<div class="stat">
+<p class="stat-num">20-50万</p>
+<p class="stat-label">EYE 单次活动曝光量</p>
+</div>
+<div class="stat">
+<p class="stat-num">200-2000</p>
+<p class="stat-label">USER 付费报名新客</p>
+</div>
+<div class="stat">
+<p class="stat-num">70%</p>
+<p class="stat-label">CHART 到店留客转化率</p>
+</div>
+<div class="stat">
+<p class="stat-num">5-8次</p>
+<p class="stat-label">TOUCH 人均触达频次</p>
+</div>
+</div>
+<div class="card" style="text-align:center;margin-top:30px">
+<p style="font-size:20px;color:#f0d060">全城轰炸式宣传曝光，让您的品牌无处不在！</p>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 6: 为什么选我们 -->
+<div class="slide" id="slide6">
+<div class="content">
+<p class="subtitle">WHY US</p>
+<h1>为什么只有中天能做到？</h1>
+<div class="grid">
+<div class="card"><p class="gold">✓ 腾讯生态深度合作</p><p>打通全广告体系，拥有普通公司拿不到的技术接口与流量政策</p></div>
+<div class="card"><p class="gold">✓ 13年营销实战基因</p><p>中天集团创立于14年，赋能7W+门店，营销拓客专家，经验无可复制</p></div>
+<div class="card"><p class="gold">✓ 总部特聘执行老师</p><p>非普通执行教练，而是专攻新客成交的营销专家</p></div>
+<div class="card"><p class="gold">✓ 效果付费·零风险</p><p>不达标不收费，所有前期成本总部承担，您无任何损失</p></div>
+</div>
+<p style="text-align:center;margin-top:20px;color:#8b6914">中天集团 · 7W+门店实证 · 天地人网赋能</p>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 7: 产品体系 -->
+<div class="slide" id="slide7">
+<div class="content">
+<p class="subtitle">PRODUCT SYSTEM</p>
+<h1>两张王牌 · 因店制宜</h1>
+<p style="margin-bottom:20px">先引流，再留客。一个门店只匹配一张最合适的留客王牌。</p>
+<div class="flex">
+<div class="card" style="flex:1">
+<h3>第一张牌</h3>
+<p class="gold" style="font-size:20px">19.9元全域引流爆品</p>
+<p>价值398元大礼包</p>
+<p>嫩滑焕白手护 / 鱼子酱洗护套装 / 按摩等多项</p>
+<p class="gold">限时秒杀仅19.9元</p>
+<p style="font-size:14px;color:#a0a0a0;margin-top:10px">所有项目无隐形消费，与正价服务一致</p>
+</div>
+<div class="card" style="flex:1">
+<h3>第二张牌 留客升单卡</h3>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:15px">
+<div style="text-align:center;padding:10px;background:rgba(212,175,55,0.1);border-radius:8px">
+<p class="gold" style="font-size:20px">199元</p>
+<p>入门卡</p>
+<p style="font-size:12px;color:#a0a0a0">社区店/新店首选</p>
+</div>
+<div style="text-align:center;padding:10px;background:rgba(212,175,55,0.1);border-radius:8px">
+<p class="gold" style="font-size:20px">299元</p>
+<p>主力卡</p>
+<p style="font-size:12px;color:#a0a0a0">商圈店主推</p>
+</div>
+<div style="text-align:center;padding:10px;background:rgba(212,175,55,0.1);border-radius:8px">
+<p class="gold" style="font-size:20px">399元</p>
+<p>高端卡</p>
+<p style="font-size:12px;color:#a0a0a0">精品店/医美店专属</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 8: 收益分账 -->
+<div class="slide" id="slide8">
+<div class="content">
+<p class="subtitle">REVENUE</p>
+<h1>您能赚多少？两笔钱一起算</h1>
+<p style="margin-bottom:15px">分账透明：19.9元引流不分成，留客卡门店拿大头</p>
+<div style="display:flex;gap:30px">
+<div style="flex:1">
+<h3>第一笔钱：留客分佣（以主推299元为例）</h3>
+<table class="table">
+<tr><th>卡项</th><th>门店分佣</th><th>员工奖金</th><th>总部回款</th></tr>
+<tr><td>199元卡</td><td>60元</td><td>30元</td><td>139元</td></tr>
+<tr><td>299元卡</td><td>100元</td><td>30-50元</td><td>199元</td></tr>
+<tr><td>399元卡</td><td>150元</td><td>50元</td><td>249元</td></tr>
+</table>
+</div>
+<div style="flex:1">
+<h3>门店收益测算</h3>
+<table class="table">
+<tr><th>档位</th><th>报名</th><th>到店80%</th><th>留客70%</th><th>门店收益</th></tr>
+<tr><td>保守档</td><td>200</td><td>160</td><td>112</td><td>11,200元</td></tr>
+<tr><td>目标档</td><td>350</td><td>280</td><td>196</td><td>19,600元</td></tr>
+<tr><td>爆满档</td><td>500</td><td>400</td><td>280</td><td>28,000元</td></tr>
+</table>
+</div>
+</div>
+<p style="text-align:center;margin-top:15px" class="gold">一次活动保守收益 1-5万+ · 升单利润全归您</p>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 9: 升单利润 -->
+<div class="slide" id="slide9">
+<div class="content">
+<p class="subtitle">UPSELL PROFIT</p>
+<h1>第二笔钱：后续升单锁客</h1>
+<p style="margin-bottom:20px">留客客户中30%购买2000元高利润项目，总部不分一分钱</p>
+<table class="table" style="max-width:700px;margin:0 auto">
+<tr><th>档位</th><th>留客人数</th><th>升单30%</th><th>营收2000元</th><th>门店纯利50%</th></tr>
+<tr><td>保守档</td><td>112人</td><td>34人</td><td>68,000元</td><td>34,000元</td></tr>
+<tr><td>目标档</td><td>196人</td><td>59人</td><td>118,000元</td><td>59,000元</td></tr>
+<tr><td>爆满档</td><td>280人</td><td>84人</td><td>168,000元</td><td>84,000元</td></tr>
+</table>
+<div class="card" style="margin-top:25px;text-align:center">
+<p class="gold" style="font-size:18px">升单利润全归门店 · 总部不参与分成</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px">
+<span class="badge">拓客 361 人</span><span class="badge">拓客 641 人</span><span class="badge">拓客 221 人</span><span class="badge">拓客 333 人</span><span class="badge">拓客 236 人</span><span class="badge">拓客 409 人</span><span class="badge">拓客 467 人</span><span class="badge">拓客 449 人</span><span class="badge">拓客 797 人</span><span class="badge">拓客 203 人</span><span class="badge">拓客 292 人</span><span class="badge">拓客 229 人</span>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 10: 合作只需5件事 -->
+<div class="slide" id="slide10">
+<div class="content">
+<p class="subtitle">SIMPLE COOPERATION</p>
+<h1>您只需做5件事</h1>
+<p style="margin-bottom:25px">所有核心工作由总部执行教练团队完成，您只负责简单配合</p>
+<div class="grid">
+<div class="card"><p class="gold" style="font-size:24px">1</p><p>花30分钟与教练沟通，确定留客卡档位</p></div>
+<div class="card"><p class="gold" style="font-size:24px">2</p><p>提供门店照片<br>设计我们全包</p></div>
+<div class="card"><p class="gold" style="font-size:24px">3</p><p>员工发朋友圈<br>按我们提供的文案，复制粘贴发3天</p></div>
+<div class="card"><p class="gold" style="font-size:24px">4</p><p>安排接待排班<br>教练主导精细化SOP成交体系植入</p></div>
+<div class="card"><p class="gold" style="font-size:24px">5</p><p>准备面谈室<br>布置升单氛围·打造高转化成交体系</p></div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 11: 中天模式vs传统拓客 -->
+<div class="slide" id="slide11">
+<div class="content">
+<p class="subtitle">COMPARISON</p>
+<h1>中天模式 vs 传统拓客</h1>
+<div class="vs-table">
+<div class="vs-col vs-old">
+<h3 style="color:#c0392b;text-align:center">传统拓客</h3>
+<table class="table">
+<tr><td>策划方案</td><td>自己策划</td></tr>
+<tr><td>广告费用</td><td>几千起</td></tr>
+<tr><td>员工培训</td><td>难执行</td></tr>
+<tr><td>执行效果</td><td>效果未知</td></tr>
+</table>
+</div>
+<div class="vs-vs">VS</div>
+<div class="vs-col vs-new">
+<h3 style="color:#f0d060;text-align:center">中天模式</h3>
+<table class="table">
+<tr><td>策划方案</td><td>总部13年团队定制</td></tr>
+<tr><td>广告费用</td><td>总部全额承担</td></tr>
+<tr><td>员工培训</td><td>教练驻店主导</td></tr>
+<tr><td>执行效果</td><td>不达标免费</td></tr>
+</table>
+</div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 12: FAQ -->
+<div class="slide" id="slide12">
+<div class="content">
+<p class="subtitle">Q & A</p>
+<h1>您最关心的问题</h1>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="qa-item"><p class="qa-q">Q1 会不会伤老客？</p><p class="qa-a">不会。大量公域流量推广，大部分参与19.9元都是新客。老客更多作为客户精准画像的宣传推广、教练还可帮您激活沉睡老客。</p></div>
+<div class="qa-item"><p class="qa-q">Q2 引流客户质量差？</p><p class="qa-a">精准锁定周边3-5公里主动报名的潜客，质量远高于某团纯比价客户。</p></div>
+<div class="qa-item"><p class="qa-q">Q3 达不到承诺人数？</p><p class="qa-a">我们白干，您零损失。所有成本总部承担，不达标不收费。</p></div>
+<div class="qa-item"><p class="qa-q">Q4 员工不配合？</p><p class="qa-a">员工只做基础接待，销售成交流程由教练负责全程手把手带教，还有总部发的奖金，没理由不配合。</p></div>
+<div class="qa-item" style="grid-column:1/-1"><p class="qa-q">Q5 和某团/某音区别？</p><p class="qa-a">全腾讯生态主动推送+教练驻店成交，而非被动搜索、一次性团单。</p></div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 13: 成功案例 -->
+<div class="slide" id="slide13">
+<div class="content">
+<p class="subtitle">SUCCESS STORIES</p>
+<h1>成功案例</h1>
+<p style="text-align:center;margin-bottom:30px">真实合作门店 · 效果见证</p>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card" style="text-align:center">
+<p style="color:#8b6914;font-size:14px">门店活动现场照片</p>
+<p style="margin:10px 0">活动时间：请填入 | 城市：请填入</p>
+<p class="gold" style="font-size:20px">拓客到店 XXX人</p>
+<p class="gold" style="font-size:20px">收现金额 XX万</p>
+<p style="color:#8b6914;font-size:14px;margin-top:10px">员工见证视频二维码</p>
+</div>
+<div class="card" style="text-align:center">
+<p style="color:#8b6914;font-size:14px">门店活动现场照片</p>
+<p style="margin:10px 0">活动时间：请填入 | 城市：请填入</p>
+<p class="gold" style="font-size:20px">拓客到店 XXX人</p>
+<p class="gold" style="font-size:20px">收现金额 XX万</p>
+<p style="color:#8b6914;font-size:14px;margin-top:10px">员工见证视频二维码</p>
+</div>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 14: 关于中天集团 -->
+<div class="slide" id="slide14">
+<div class="content">
+<p class="subtitle">ABOUT US</p>
+<h1>关于中天集团</h1>
+<div class="stats" style="margin:30px 0">
+<div class="stat"><p class="stat-num">2014年</p><p class="stat-label">创立时间</p></div>
+<div class="stat"><p class="stat-num">13年</p><p class="stat-label">行业经验</p></div>
+<div class="stat"><p class="stat-num">7W+</p><p class="stat-label">合作门店</p></div>
+<div class="stat"><p class="stat-num">150亿+</p><p class="stat-label">累计产值</p></div>
+</div>
+<div class="card" style="text-align:center;max-width:600px;margin:0 auto">
+<p>中天集团专注营销策划13年</p>
+<p style="margin-top:10px">主营：活动策划、方案定制、落地培训、落地执行</p>
+<p style="margin-top:10px" class="gold">10000+ 门店验证的 OMO 营销闭环体系</p>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 15: 合作流程 -->
+<div class="slide" id="slide15">
+<div class="content">
+<p class="subtitle">COOPERATION</p>
+<h1>合作流程</h1>
+<p style="text-align:center;margin-bottom:30px">只需4步，开启您的客流爆满之旅</p>
+<div class="flex" style="justify-content:center">
+<div class="step" style="text-align:center">
+<p class="step-num">01</p>
+<h3>预约咨询</h3>
+<p>添加好友，了解详情</p>
+<p>预约档期 →</p>
+</div>
+<div class="step" style="text-align:center">
+<p class="step-num">02</p>
+<h3>方案沟通</h3>
+<p>30分钟沟通，定制方案</p>
+<p>确定卡项 →</p>
+</div>
+<div class="step" style="text-align:center">
+<p class="step-num">03</p>
+<h3>活动执行</h3>
+<p>老师下店，全程主导</p>
+<p>坐等收钱 →</p>
+</div>
+<div class="step" style="text-align:center">
+<p class="step-num">04</p>
+<h3>持续收益</h3>
+<p>新客不断，升单不停</p>
+<p>长期收益</p>
+</div>
+</div>
+<div class="card" style="text-align:center;margin-top:30px;max-width:500px;margin-left:auto;margin-right:auto">
+<p class="gold">免费赠送：来客系统 + 腾讯生态团购平台 + GEO AI搜索（各1年）</p>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+<!-- Slide 16: 结尾页 -->
+<div class="slide" id="slide16">
+<div class="content" style="text-align:center">
+<p style="font-size:80px;margin-bottom:20px">!</p>
+<h1 style="font-size:36px">您离客流爆满 只差一个决定</h1>
+<div class="card" style="max-width:500px;margin:30px auto">
+<p class="gold" style="font-size:24px;margin:10px 0">零投入</p>
+<p class="gold" style="font-size:24px;margin:10px 0">零风险</p>
+<p class="gold" style="font-size:24px;margin:10px 0">效果付费 不达标免费</p>
+</div>
+<p style="font-size:20px;margin:20px 0">立即锁定专属执行档期</p>
+<p style="color:#8b6914">每月每城档期有限，先定先排</p>
+<div style="margin-top:30px">
+<p class="gold" style="font-size:18px">联系电话：16612344444</p>
+<p class="gold" style="font-size:18px">微信咨询：13088227888</p>
+</div>
+</div>
+<p class="footer">中天集团 | 全城霸屏 | 客流核爆</p>
+</div>
+
+</div>
+
+<div class="nav" id="nav"></div>
+<div class="arrow arrow-left" onclick="prevSlide()">‹</div>
+<div class="arrow arrow-right" onclick="nextSlide()">›</div>
+
+<script>
+let current=1;
+const total=16;
+
+function initNav(){
+  const nav=document.getElementById('nav');
+  for(let i=1;i<=total;i++){
+    const dot=document.createElement('div');
+    dot.className='nav-dot'+(i===1?' active':'');
+    dot.onclick=()=>goTo(i);
+    nav.appendChild(dot);
+  }
+}
+
+function updateNav(){
+  const dots=document.querySelectorAll('.nav-dot');
+  dots.forEach((d,i)=>d.classList.toggle('active',i+1===current));
+}
+
+function goTo(n){
+  document.getElementById('slide'+current).classList.remove('active');
+  current=n;
+  document.getElementById('slide'+current).classList.add('active');
+  updateNav();
+}
+
+function nextSlide(){
+  if(current<total) goTo(current+1);
+}
+
+function prevSlide(){
+  if(current>1) goTo(current-1);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ') nextSlide();
+  if(e.key==='ArrowLeft') prevSlide();
+});
+
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>50){dx<0?nextSlide():prevSlide()}
+});
+
+initNav();
+</script>
+</body>
+</html>
